@@ -39,7 +39,53 @@
 ### Step 12: 
   Stop
 # Program:
+#include <stdio.h>
+
+// Call by value: receives copies of a and b
+void swapByValue(int a, int b) {
+    int temp = a;
+    a = b;
+    b = temp;
+    printf("Inside swapByValue: a = %d, b = %d\n", a, b);
+}
+
+// Call by reference: receives memory addresses of x and y
+void swapByReference(int *a, int *b) {
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+    printf("Inside swapByReference: *a = %d, *b = %d\n", *a, *b);
+}
+
+int main(void) {
+    int x, y;
+
+    printf("Enter two integers: ");
+    if (scanf("%d %d", &x, &y) != 2) {
+        printf("Invalid input.\n");
+        return 1;
+    }
+
+    printf("\nBefore swapByValue: x = %d, y = %d\n", x, y);
+    swapByValue(x, y);
+    printf("After swapByValue:  x = %d, y = %d\n", x, y);
+
+    printf("\nBefore swapByReference: x = %d, y = %d\n", x, y);
+    swapByReference(&x, &y);
+    printf("After swapByReference:  x = %d, y = %d\n", x, y);
+
+    return 0;
+}
 # Output:
+Enter two integers: 10 20
+
+Before swapByValue: x = 10, y = 20
+Inside swapByValue: a = 20, b = 10
+After swapByValue:  x = 10, y = 20
+
+Before swapByReference: x = 10, y = 20
+Inside swapByReference: *a = 20, *b = 10
+After swapByReference:  x = 20, y = 10
 # Result: 
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -77,7 +123,39 @@
 ### Step 10:
   Stop
 # Program:
+#include <stdio.h>
+
+// Recursive function to return the n-th Fibonacci term
+int fibonacci(int n) {
+    if (n == 0) {
+        return 0;
+    }
+    if (n == 1) {
+        return 1;
+    }
+    return fibonacci(n - 1) + fibonacci(n - 2);
+}
+
+int main(void) {
+    int terms;
+
+    printf("Enter the number of terms: ");
+    if (scanf("%d", &terms) != 1 || terms <= 0) {
+        printf("Please enter a positive integer.\n");
+        return 1;
+    }
+
+    printf("Fibonacci series (%d terms): ", terms);
+    for (int i = 0; i < terms; i++) {
+        printf("%d ", fibonacci(i));
+    }
+    printf("\n");
+
+    return 0;
+}
 # Output:
+Enter the number of terms: 8
+Fibonacci series (8 terms): 0 1 1 2 3 5 8 13
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -119,7 +197,50 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 12:
   Stop
 # Program:
+#include <stdio.h>
+
+// Recursive function to print numbers in steps of 2
+// Prints even numbers if 'start' is even, or odd numbers if 'start' is odd
+void printEvenOdd(int current, int end) {
+    // Base case: stop when current exceeds the upper limit
+    if (current > end) {
+        return;
+    }
+
+    printf("%d ", current);
+
+    // Recursive call: jump by 2 to preserve even/odd parity
+    printEvenOdd(current + 2, end);
+}
+
+int main(void) {
+    int start, end;
+
+    printf("Enter the starting and ending values: ");
+    if (scanf("%d %d", &start, &end) != 2) {
+        printf("Invalid input.\n");
+        return 1;
+    }
+
+    if (start > end) {
+        printf("Invalid range: starting value must be less than or equal to ending value.\n");
+        return 1;
+    }
+
+    if (start % 2 == 0) {
+        printf("Even numbers from %d to %d: ", start, end);
+    } else {
+        printf("Odd numbers from %d to %d: ", start, end);
+    }
+
+    printEvenOdd(start, end);
+    printf("\n");
+
+    return 0;
+}
 # Output:
+Enter the starting and ending values: 2 10
+Even numbers from 2 to 10: 2 4 6 8 10
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -161,7 +282,50 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11:
   Stop
 # Program:
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(void) {
+    int n;
+    int *arr = NULL;
+    long long sum = 0;
+
+    printf("Enter the number of elements: ");
+    if (scanf("%d", &n) != 1 || n <= 0) {
+        printf("Invalid input. Please enter a positive integer.\n");
+        return 1;
+    }
+
+    // Dynamically allocate memory for n integers initialized to 0
+    arr = (int *)calloc((size_t)n, sizeof(int));
+    if (arr == NULL) {
+        printf("Memory allocation failed.\n");
+        return 1;
+    }
+
+    printf("Enter %d integers:\n", n);
+    for (int i = 0; i < n; i++) {
+        if (scanf("%d", &arr[i]) != 1) {
+            printf("Invalid element input.\n");
+            free(arr);
+            return 1;
+        }
+        sum += arr[i];
+    }
+
+    printf("Sum of the elements: %lld\n", sum);
+
+    // Release dynamically allocated memory
+    free(arr);
+    arr = NULL;
+
+    return 0;
+}
 # Output:
+Enter the number of elements: 5
+Enter 5 integers:
+10 20 30 40 50
+Sum of the elements: 150
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -197,6 +361,45 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+#include <stdio.h>
+
+#define MAX_SIZE 100
+
+// User-defined function to display array elements
+void displayArray(const int arr[], int size) {
+    printf("Array elements: ");
+    for (int i = 0; i < size; i++) {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
+}
+
+int main(void) {
+    int arr[MAX_SIZE];
+    int n;
+
+    printf("Enter the number of elements (1-%d): ", MAX_SIZE);
+    if (scanf("%d", &n) != 1 || n <= 0 || n > MAX_SIZE) {
+        printf("Invalid array size.\n");
+        return 1;
+    }
+
+    printf("Enter %d integers:\n", n);
+    for (int i = 0; i < n; i++) {
+        if (scanf("%d", &arr[i]) != 1) {
+            printf("Invalid input.\n");
+            return 1;
+        }
+    }
+
+    displayArray(arr, n);
+
+    return 0;
+}
 # Output:
+Enter the number of elements (1-100): 5
+Enter 5 integers:
+12 45 7 89 23
+Array elements: 12 45 7 89 23
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
